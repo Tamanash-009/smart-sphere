@@ -28,7 +28,7 @@ export default function Access({register=false}:{register?:boolean}){
     <div className="mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-2">
       <section>
         <div className="flex items-center gap-3 text-xl font-semibold"><BookOpen className="text-teal-200"/>LegalEase</div>
-        <h1 className="my-8 font-serif text-5xl leading-tight tracking-tight sm:text-7xl">Read the fine print<br/><em className="text-teal-200">in plain words.</em></h1>
+        <h1 className="my-8 text-white font-serif text-5xl leading-tight tracking-tight sm:text-7xl">Read the fine print<br/><em className="text-teal-200">in plain words.</em></h1>
         <div className="rounded-3xl border border-white/15 bg-white/5 p-6">
           <p className="text-xs uppercase tracking-widest text-teal-200">Fictional example · {plain?'Plain language':'Original clause'}</p>
           <article key={String(plain)} className="my-5 min-h-24 text-xl leading-relaxed">{plain?'Email us within seven days of receiving the item if anything is wrong.':'The recipient shall notify us by electronic mail of any discrepancy within seven days of receipt of the item.'}</article>
@@ -36,7 +36,7 @@ export default function Access({register=false}:{register?:boolean}){
         </div>
       </section>
       <section className="rounded-3xl bg-[#f4f3ec] p-7 text-slate-950 sm:p-10">
-        <h2 className="mb-5 text-3xl font-semibold tracking-tight">{enabled?(register?'Create account':'Sign in'):'Explore LegalEase'}</h2>
+        <h2 className="mb-5 text-slate-950 text-3xl font-semibold tracking-tight">{enabled?(register?'Create account':'Sign in'):'Explore LegalEase'}</h2>
         {enabled?<form className="space-y-5" onSubmit={submit}>
           {register&&<label className="block">Name<input required name="name" autoComplete="name" className="mt-2 block w-full rounded-xl border border-slate-400 bg-white p-3"/></label>}
           <label className="block">Email<input required name="email" type="email" autoComplete="email" className="mt-2 block w-full rounded-xl border border-slate-400 bg-white p-3"/></label>
