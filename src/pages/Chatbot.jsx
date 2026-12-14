@@ -32,25 +32,12 @@ const Chatbot = () => {
 
         try {
             const response = await api.ai.chat(userMsg.text);
-            const aiMsg = { id: Date.now() + 1, text: response.reply || response.text || "I understood. Here is the legal info...", sender: 'ai' };
+            const aiMsg = { id: Date.now() + 1, text: response.reply || response.text || "No answer received.", sender: 'ai' };
             setMessages(prev => [...prev, aiMsg]);
         } catch (error) {
             console.error("Chat API Error:", error);
-            // Fallback
-            setTimeout(() => {
-                let responseText = "I'm having trouble connecting to the server. But here is a simulated response based on your keywords.";
-                const lowerInput = userMsg.text.toLowerCase();
-
-                if (lowerInput.includes('consumer') || lowerInput.includes('refund')) {
-                    responseText = "Under the Consumer Protection Act, 2019, you have the right to seek redressal against unfair trade practices.";
-                } else if (lowerInput.includes('labor') || lowerInput.includes('wage')) {
-                    responseText = "Per Indian Labor Laws, you are entitled to a minimum wage and safe working conditions.";
-                } else if (lowerInput.includes('cyber') || lowerInput.includes('hack')) {
-                    responseText = "The Information Technology Act, 2000 covers cyber crimes in India.";
-                }
-                const aiMsg = { id: Date.now() + 1, text: responseText, sender: 'ai' };
-                setMessages(prev => [...prev, aiMsg]);
-            }, 1000);
+            setMessages(prev => [...prev, { id: Date.now() + 1, text: "No answer received. Check your connection and try again.", sender: "ai" }]);
+            setInput(userMsg.text);
         } finally {
             setIsTyping(false);
         }

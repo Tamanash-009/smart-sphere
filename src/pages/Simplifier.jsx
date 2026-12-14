@@ -24,9 +24,9 @@ const Simplifier = () => {
         const selectedFile = e.target.files?.[0] || e.dataTransfer?.files?.[0];
         if (!selectedFile) return;
 
-        const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+        const validTypes = ["text/plain"];
         if (!validTypes.includes(selectedFile.type)) {
-            setError("Invalid file type. Please upload PDF, DOCX, or TXT.");
+            setError("Upload a TXT file or paste the text of your document.");
             return;
         }
 
@@ -45,12 +45,9 @@ const Simplifier = () => {
                 setOriginalText(text);
                 await processWithAI(text);
             };
+            reader.onerror = () => setError("Could not read this file.");
             reader.readAsText(selectedFile);
-        } else {
-            // For PDF/DOCX, use sample text as we can't parse binary in browser
-            const sampleText = `In the event of default by the Lessee, the Lessor implies the right to terminate the agreement forthwith directly. The security deposit shall be held against damages to the premises, unpaid rent, or breach of contract. All provisions of this agreement shall be binding upon the heirs, successors, and assigns of the respective parties hereto.`;
-            setOriginalText(sampleText);
-            processWithAI(sampleText);
+        
         }
     };
 
@@ -137,7 +134,7 @@ const Simplifier = () => {
                             </div>
                         ) : (
                             <label className={`relative flex flex-col items-center justify-center w-full h-56 sm:h-64 border-2 border-dashed rounded-2xl transition-colors cursor-pointer group ${error ? 'border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-900/20' : 'border-legal-navy/20 dark:border-legal-gold/20 hover:bg-legal-navy/5 dark:hover:bg-legal-gold/5'}`}>
-                                <input type="file" className="hidden" onChange={handleFile} accept=".pdf,.docx,.txt" />
+                                <input type="file" className="hidden" onChange={handleFile} accept=".txt" />
 
                                 <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform ${error ? 'bg-red-100 text-red-500' : 'bg-legal-paper dark:bg-gray-700 text-legal-navy dark:text-legal-gold'}`}>
                                     {error ? <AlertTriangle size={28} /> : <UploadCloud size={28} />}
@@ -151,7 +148,7 @@ const Simplifier = () => {
                                 ) : (
                                     <>
                                         <p className="text-legal-navy dark:text-legal-gold font-bold">Click to Upload</p>
-                                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">PDF, DOCX, TXT (Max 10MB)</p>
+                                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">TXT (Max 10MB)</p>
                                     </>
                                 )}
                             </label>

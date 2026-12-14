@@ -1,16 +1,22 @@
-# React + Vite
+# LegalEase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Open LegalEase](https://smart-sphere-six.vercel.app) · React, Vite and Tailwind CSS
 
-Currently, two official plugins are available:
+Compare a fictional clause with a plain-language rewrite on the public screen. This example runs locally and creates no user session.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Running locally
 
-## React Compiler
+Use Node 22 or newer. Run `npm ci`, `npm run dev` and `npm run build`. With no API configured the app runs in public preview mode.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Connecting a backend
 
-## Expanding the ESLint configuration
+Set `VITE_LEGALEASE_API_URL` to your trusted HTTPS service base or `/api` with an actual same-origin API. The repository provides the frontend. Keep provider keys server-side.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| POST endpoint | JSON input | Successful JSON output |
+| --- | --- | --- |
+| /auth/login | email, password | token |
+| /auth/register | name, email, password | token |
+| /ai/chat | message | reply |
+| /ai/simplify | text | simplified |
+
+The server must validate the bearer token for every protected request. The route guard is a UI convenience. Only plain text and TXT input are supported. Test with fictional text and a staging account before enabling uploads. Failed requests must leave the form usable and must never create a session or generate sample advice.
